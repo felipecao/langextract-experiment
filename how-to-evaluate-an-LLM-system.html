@@ -1,0 +1,3185 @@
+
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-eval' 'unsafe-inline' * blob: data: filesystem:; connect-src 'self' * https://privacyportal.onetrust.com https://*.onetrust.com https://geolocation.onetrust.com; object-src 'none';"/>
+
+
+
+
+
+  <title>How to evaluate an LLM system | Thoughtworks </title>
+
+
+
+
+
+
+
+
+
+
+
+
+    <meta name="description" content="Testing LLM applications need specialized evaluation techniques. Read how you can ensure they meet performance and reliability standards."/>
+    <meta name="keywords" content="Generative AI,AI and ML,Blog"/>
+    <meta name="template" content="blog"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <meta name="robots" content="index,follow"/>
+    <meta name="google-site-verification" content="AA43W6MsN2rMNjvAWJThG_C2DdiFIbwn2xf0J8Vd2eE"/>
+<meta name="google-site-verification" content="kiO_CiGIcZKuyAwkoZIXjBOUAWRv57hnbTDbaHyvrV0"/>
+
+
+
+
+
+
+    <meta content="How to evaluate an LLM system" itemprop="name"/>
+    <meta content="Testing LLM applications need specialized evaluation techniques. Read how you can ensure they meet performance and reliability standards." itemprop="description"/>
+    <meta content="https://www.thoughtworks.com/content/dam/thoughtworks/images/photography/meta/insights/blog/blg_meta_LLMeval_KARTIK.jpeg" itemprop="image"/>
+
+    <meta content="How to evaluate an LLM system" property="og:title"/>
+    <meta content="Testing LLM applications need specialized evaluation techniques. Read how you can ensure they meet performance and reliability standards." property="og:description"/>
+    <meta content="https://www.thoughtworks.com/content/dam/thoughtworks/images/photography/meta/insights/blog/blg_meta_LLMeval_KARTIK.jpeg" property="og:image"/>
+    <meta content="Thoughtworks" property="og:site_name"/>
+    <meta content="https://www.thoughtworks.com/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" property="og:url"/>
+
+
+
+    <meta content="summary_large_image" name="twitter:card"/>
+    <meta content="How to evaluate an LLM system" name="twitter:title"/>
+    <meta content="Testing LLM applications need specialized evaluation techniques. Read how you can ensure they meet performance and reliability standards." name="twitter:description"/>
+    <meta content="https://www.thoughtworks.com/content/dam/thoughtworks/images/photography/meta/insights/blog/blg_meta_LLMeval_KARTIK.jpeg" name="twitter:image:src"/>
+    <meta content="23009949" name="twitter:account_id"/>
+
+    <meta content="[117154494974817]" property="fb:app_id"/>
+
+
+
+
+    <link rel="canonical" href="https://www.thoughtworks.com/insights/blog/generative-ai/how-to-evaluate-an-LLM-system"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-au/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-au"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-br/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-br"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-ca/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-ca"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-cl/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-cl"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-cn/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-cn"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-ec/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-ec"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-de/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-de"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-in/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-in"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-sg/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-sg"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-es/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-es"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-th/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-th"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-gb/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-gb"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/en-us/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en-us"/>
+
+        <link rel="alternate" href="https://www.thoughtworks.com/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="x-default"/>
+
+
+
+
+
+
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/favicon.ico" rel="shortcut icon"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/favicon.ico" rel="icon"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/favicon16x16.png" rel="icon" sizes="16x16"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/favicon32x32.png" rel="icon" sizes="32x32"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/android-chrome-192x192.png" rel="icon" sizes="192x192"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/android-chrome-512x512.png" rel="icon" sizes="512x512"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/touch-icon-iphone.png" rel="apple-touch-icon"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/touch-icon-ipad.png" rel="apple-touch-icon" sizes="72x72"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/touch-icon-iphone-retina.png" rel="apple-touch-icon" sizes="114x114"/>
+    <link class="favicon-image" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/touch-icon-ipad-retina.png" rel="apple-touch-icon" sizes="144x144"/>
+
+
+
+
+
+
+
+
+
+<script src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-lazysizes.min.ACSHASH6f887d71f12e3ea05b69013c2eb77ce2.js"></script>
+
+
+
+
+
+
+
+
+
+    <meta name="tw_topic" content="Generative AI;AI and ML"/>
+<meta name="tw_content_type" content="Blog"/>
+<meta name="tw_primary_topic" content="Generative AI"/>
+<meta name="tw_secondary_topic" content="AI and ML"/>
+<meta name="tw_country_locale" content="en-global"/>
+<meta name="tw_published_date" content="2025-03-28T00:00:00.000Z"/>
+<meta name="tw_content_category" content="engineering"/>
+
+
+
+
+        <script type="application/ld+json">
+            {"@type":"Article","author":[{"@type":"Person","name":"Jem Joseph Elias","url":"https://www.thoughtworks.com/profiles/j/jem-joseph-elias"},{"@type":"Person","name":"Karrtik Iyer","url":"https://www.thoughtworks.com/profiles/k/Karrtik-Iyer"}],"headline":"How to evaluate an LLM system","image":{"@type":"ImageObject","url":"https://www.thoughtworks.com/content/dam/thoughtworks/images/photography/meta/insights/blog/blg_meta_LLMeval_KARTIK.jpeg"},"datePublished":"2025-03-28T00:00:00.000Z","dateModified":"2025-08-26T13:46:00.363Z","publisher":{"@type":"Organization","name":"Thoughtworks","logo":{"@type":"ImageObject","url":"https://www.thoughtworks.com/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/thoughtworks-logo.svg"}},"description":"Testing LLM applications need specialized evaluation techniques. Read how you can ensure they meet performance and reliability standards.","@context":"https://schema.org/"}
+        </script>
+        <script type="application/ld+json">
+            {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","position":1,"item":"https://www.thoughtworks.com/"},{"@type":"ListItem","name":"Insights","position":2,"item":"https://www.thoughtworks.com/insights"},{"@type":"ListItem","name":"Blogs","position":3,"item":"https://www.thoughtworks.com/insights/blog"},{"@type":"ListItem","name":"How to evaluate an LLM system","position":4,"item":"https://www.thoughtworks.com/insights/blog/generative-ai/how-to-evaluate-an-LLM-system"}],"@context":"https://schema.org/"}
+        </script>
+
+
+
+    <noscript>
+        <div id="js-disabled-banner-wrapper">
+            <div class="js-disabled-banner-text grid__cell" id="notification-banner-text">
+                Enable javascript in your browser for better experience. Need to know to enable it?
+                <a class="cookie-banner-link no-underline pop-out" href="https://www.enable-javascript.com/" target="_blank" aria-label="This is an external link. Opens in new tab">Go
+                    here.</a>
+            </div>
+        </div>
+    </noscript>
+
+
+
+    <script src="/rest/viewers/response" async></script>
+
+
+    <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" crossorigin="anonymous" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="0672e960-ebfc-4d35-9282-95d501a3a4c1" async>
+    </script>
+
+
+
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM\u002DP97X8B');</script>
+
+
+    <script type="text/plain" class="optanon-category-C0003" async>
+        function OptanonWrapper(){
+            window.wistia_cookie_mannager && window.wistia_cookie_mannager.apply_to_page();
+        };
+    </script>
+
+
+
+
+
+<link rel="stylesheet" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-base.min.ACSHASH37d9264e43bf2356f162956df3d89a6f.css" type="text/css">
+
+
+
+
+
+
+
+    <meta name="shareaholic:site_id" content="6b2351f5b26249ba68dff4ebf816c023"/>
+    <script data-cfasync="false" async src="https://cdn.shareaholic.net/assets/pub/shareaholic.js" class="optanon-category-C0004" type="text/plain"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script type="text/javascript" src="//assets.adobedtm.com/84cc8abb68ee/66379ea41ec7/launch-05a268c45e15.min.js" async></script>
+
+
+
+
+
+<link rel="stylesheet" href="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site.min.ACSHASHf72a8bdcc11f5e00f5d7caa7c71daab1.css" type="text/css">
+
+
+
+
+
+
+
+
+</head>
+    <body class="contentpage page basicpage main-content" id="contentpage-0d8e505c9f">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="root responsivegrid">
+     <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+
+
+
+                              <div class="experiencefragment-header experiencefragment">
+<div class="cmp-experiencefragment-wrapper aem-Grid padding-styles">
+
+  <div class="cmp-experiencefragment-container" style="color: #000000">
+    <div class="expanding-background-animation" style="background-color: #ffffff"></div>
+
+  <div class="cmp-experiencefragment cmp-experiencefragment--header ">
+<div class="xf-content-height">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="header aem-GridColumn aem-GridColumn--default--12"><header class="cmp-header sticky-header">
+    <div class="cmp-header__logo-section">
+        <a class="cmp-header__logo" href="/" tabindex="0" title="Thoughtworks">
+            <img alt="Thoughtworks" id="tw-logo" width="136px" height="24px" src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/thoughtworks-logo.svg" title="Thoughtworks"/>
+        </a>
+    </div>
+    <div class="cmp-header__icon">
+        <a id="cmp-header__icon__button--open" role="button" aria-expanded="false">Menu<span class="hamburger-menu-icon"></span></a>
+    </div>
+    <div class="cmp-header__icon--close">
+        <a id="cmp-header__icon__button--close" role="button" aria-expanded="true">Close <span class="close-mark"></span></a>
+    </div>
+    <div class="cmp-header__language-section">
+
+<div class=" cmp-language-navigation cmp-language-navigation--default">
+    <div class="cmp-language-navigation__toggle aem-responsive-grid">
+        <button aria-label="Language navigation dropdown, Worldwide, English selected" class="global" data-current-country="global" aria-controls="language-menu" aria-expanded="false" id="langNavToggleHeader">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg' alt title/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg" alt title class="flag-image lazyload"/>
+
+
+            <span class="nav-button-text">Worldwide | English</span>
+        </button>
+    </div>
+    <div id="languagenavigation-667ca9350f" class="cmp-language-navigation__nav" aria-label="country and language selector">
+    <ul class="cmp-language-navigation__nav__list" id="language-menu">
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-AU cmp-language-navigation__nav__list-item--langcode-en-AU cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-AU">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/au.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/au.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Australia</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-au/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-au" rel="alternate" title="English" aria-label="Language navigation, Australia, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-au/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-BR cmp-language-navigation__nav__list-item--langcode-en-BR cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-BR">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/br.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/br.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Brazil</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-br/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-br" rel="alternate" title="English" aria-label="Language navigation, Brazil, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-br/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/pt-br" hreflang="pt" lang="pt" locale-country="pt-br" rel="alternate" title="Português" aria-label="Language navigation, Brazil, Português" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Português&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/pt-br&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Português" tabindex="0">Português</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-CA cmp-language-navigation__nav__list-item--langcode-en-CA cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-CA">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ca.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ca.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Canada</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-ca/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-ca" rel="alternate" title="English" aria-label="Language navigation, Canada, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-ca/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-CL cmp-language-navigation__nav__list-item--langcode-en-CL cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-CL">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cl.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cl.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Chile</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-cl/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-cl" rel="alternate" title="English" aria-label="Language navigation, Chile, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-cl/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/es-cl" hreflang="es" lang="es" locale-country="es-cl" rel="alternate" title="Español" aria-label="Language navigation, Chile, Español" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Español&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/es-cl&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Español" tabindex="0">Español</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-CN cmp-language-navigation__nav__list-item--langcode-en-CN cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-CN">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cn.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cn.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">China</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-cn/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-cn" rel="alternate" title="English" aria-label="Language navigation, China, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-cn/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/zh-cn" hreflang="zh" lang="zh" locale-country="zh-cn" rel="alternate" title="Chinese" aria-label="Language navigation, China, Chinese" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Chinese&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/zh-cn&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Chinese" tabindex="0">Chinese</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-EC cmp-language-navigation__nav__list-item--langcode-en-EC cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-EC">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ec.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ec.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Ecuador</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-ec/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-ec" rel="alternate" title="English" aria-label="Language navigation, Ecuador, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-ec/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/es-ec" hreflang="es" lang="es" locale-country="es-ec" rel="alternate" title="Español" aria-label="Language navigation, Ecuador, Español" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Español&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/es-ec&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Español" tabindex="0">Español</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-DE cmp-language-navigation__nav__list-item--langcode-en-DE cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-DE">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/de.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/de.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Germany</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-de/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-de" rel="alternate" title="English" aria-label="Language navigation, Germany, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-de/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/de-de" hreflang="de" lang="de" locale-country="de-de" rel="alternate" title="Deutsch" aria-label="Language navigation, Germany, Deutsch" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Deutsch&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/de-de&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Deutsch" tabindex="0">Deutsch</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-IN cmp-language-navigation__nav__list-item--langcode-en-IN cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-IN">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/in.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/in.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">India</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-in/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-in" rel="alternate" title="English" aria-label="Language navigation, India, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-in/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-SG cmp-language-navigation__nav__list-item--langcode-en-SG cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-SG">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/sg.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/sg.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Singapore</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-sg/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-sg" rel="alternate" title="English" aria-label="Language navigation, Singapore, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-sg/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-ES cmp-language-navigation__nav__list-item--langcode-en-ES cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-ES">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/es.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/es.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Spain</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-es/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-es" rel="alternate" title="English" aria-label="Language navigation, Spain, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-es/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/es-es" hreflang="es" lang="es" locale-country="es-es" rel="alternate" title="Español" aria-label="Language navigation, Spain, Español" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Español&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/es-es&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Español" tabindex="0">Español</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-TH cmp-language-navigation__nav__list-item--langcode-en-TH cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-TH">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/th.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/th.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Thailand</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-th/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-th" rel="alternate" title="English" aria-label="Language navigation, Thailand, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-th/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-GB cmp-language-navigation__nav__list-item--langcode-en-GB cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-GB">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/gb.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/gb.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">United Kingdom</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-gb/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-gb" rel="alternate" title="English" aria-label="Language navigation, United Kingdom, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-gb/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-US cmp-language-navigation__nav__list-item--langcode-en-US cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-US">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/us.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/us.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">United States</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-us/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-us" rel="alternate" title="English" aria-label="Language navigation, United States, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-us/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--langcode-en cmp-language-navigation__nav__list-item--level-0 cmp-language-navigation__nav__list-item--active">
+
+    <div class="country-flag">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Worldwide</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                active-lang" href="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-global" rel="alternate" title="English" aria-label="Language navigation, Worldwide, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+    </ul>
+</div>
+</div>
+
+
+
+
+    </div>
+    <div class="cmp-header__navigation-section">
+        <div class="cmp-header__right-section mobile-action-section">
+
+
+    <div class="search-form">
+        <div class="search-btn">
+            <button id="search-submit-btn" class="search-submit-button">Search</button>
+        </div>
+        <div class="standalone-search-box-wrapper" data-search-config-api-url='https://www.thoughtworks.com/rest/search/config' data-search-placeholder="Type to search..." data-popular-searches="Popular searches" data-search-text="Search" data-country-locale="en-global" data-search-page-path="https://www.thoughtworks.com/search" data-title="Enter any search keyword to search thoughtworks.com">
+        </div>
+        <div class="reset-btn">
+            <button id="search-reset-btn">Close</button>
+        </div>
+    </div>
+
+
+
+
+                <div class="tai-search aem-responsive-grid">
+                    <a href="https://www.thoughtworks.com/tai" id="tai-search-btn" aria-label="Ask Tai, the Thoughtworks AI assistant" class="tai-search-button">Ask Tai
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </div>
+
+            <div class="cmp-header__language-section mobile-language-nav">
+
+<div class=" cmp-language-navigation cmp-language-navigation--default">
+    <div class="cmp-language-navigation__toggle aem-responsive-grid">
+        <button aria-label="Language navigation dropdown, Worldwide, English selected" class="global" data-current-country="global" aria-controls="language-menu" aria-expanded="false" id="langNavToggleHeader">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg' alt title/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg" alt title class="flag-image lazyload"/>
+
+
+            <span class="nav-button-text">Worldwide | English</span>
+        </button>
+    </div>
+    <div id="languagenavigation-667ca9350f" class="cmp-language-navigation__nav" aria-label="country and language selector">
+    <ul class="cmp-language-navigation__nav__list" id="language-menu">
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-AU cmp-language-navigation__nav__list-item--langcode-en-AU cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-AU">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/au.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/au.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Australia</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-au/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-au" rel="alternate" title="English" aria-label="Language navigation, Australia, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-au/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-BR cmp-language-navigation__nav__list-item--langcode-en-BR cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-BR">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/br.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/br.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Brazil</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-br/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-br" rel="alternate" title="English" aria-label="Language navigation, Brazil, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-br/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/pt-br" hreflang="pt" lang="pt" locale-country="pt-br" rel="alternate" title="Português" aria-label="Language navigation, Brazil, Português" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Português&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/pt-br&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Português" tabindex="0">Português</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-CA cmp-language-navigation__nav__list-item--langcode-en-CA cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-CA">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ca.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ca.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Canada</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-ca/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-ca" rel="alternate" title="English" aria-label="Language navigation, Canada, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-ca/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-CL cmp-language-navigation__nav__list-item--langcode-en-CL cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-CL">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cl.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cl.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Chile</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-cl/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-cl" rel="alternate" title="English" aria-label="Language navigation, Chile, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-cl/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/es-cl" hreflang="es" lang="es" locale-country="es-cl" rel="alternate" title="Español" aria-label="Language navigation, Chile, Español" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Español&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/es-cl&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Español" tabindex="0">Español</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-CN cmp-language-navigation__nav__list-item--langcode-en-CN cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-CN">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cn.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/cn.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">China</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-cn/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-cn" rel="alternate" title="English" aria-label="Language navigation, China, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-cn/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/zh-cn" hreflang="zh" lang="zh" locale-country="zh-cn" rel="alternate" title="Chinese" aria-label="Language navigation, China, Chinese" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Chinese&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/zh-cn&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Chinese" tabindex="0">Chinese</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-EC cmp-language-navigation__nav__list-item--langcode-en-EC cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-EC">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ec.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/ec.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Ecuador</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-ec/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-ec" rel="alternate" title="English" aria-label="Language navigation, Ecuador, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-ec/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/es-ec" hreflang="es" lang="es" locale-country="es-ec" rel="alternate" title="Español" aria-label="Language navigation, Ecuador, Español" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Español&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/es-ec&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Español" tabindex="0">Español</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-DE cmp-language-navigation__nav__list-item--langcode-en-DE cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-DE">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/de.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/de.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Germany</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-de/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-de" rel="alternate" title="English" aria-label="Language navigation, Germany, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-de/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/de-de" hreflang="de" lang="de" locale-country="de-de" rel="alternate" title="Deutsch" aria-label="Language navigation, Germany, Deutsch" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Deutsch&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/de-de&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Deutsch" tabindex="0">Deutsch</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-IN cmp-language-navigation__nav__list-item--langcode-en-IN cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-IN">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/in.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/in.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">India</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-in/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-in" rel="alternate" title="English" aria-label="Language navigation, India, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-in/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-SG cmp-language-navigation__nav__list-item--langcode-en-SG cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-SG">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/sg.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/sg.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Singapore</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-sg/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-sg" rel="alternate" title="English" aria-label="Language navigation, Singapore, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-sg/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-ES cmp-language-navigation__nav__list-item--langcode-en-ES cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-ES">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/es.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/es.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Spain</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-es/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-es" rel="alternate" title="English" aria-label="Language navigation, Spain, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-es/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+            <span class="vertical-pipe">|</span>
+
+
+
+            <a class="country-language ce-module-tracking
+                " href="/es-es" hreflang="es" lang="es" locale-country="es-es" rel="alternate" title="Español" aria-label="Language navigation, Spain, Español" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;Español&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/es-es&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Español" tabindex="0">Español</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-TH cmp-language-navigation__nav__list-item--langcode-en-TH cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-TH">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/th.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/th.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Thailand</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-th/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-th" rel="alternate" title="English" aria-label="Language navigation, Thailand, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-th/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-GB cmp-language-navigation__nav__list-item--langcode-en-GB cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-GB">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/gb.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/gb.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">United Kingdom</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-gb/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-gb" rel="alternate" title="English" aria-label="Language navigation, United Kingdom, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-gb/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--countrycode-US cmp-language-navigation__nav__list-item--langcode-en-US cmp-language-navigation__nav__list-item--level-0">
+
+    <div class="country-flag" lang="en-US">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/us.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/us.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">United States</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                " href="/en-us/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-us" rel="alternate" title="English" aria-label="Language navigation, United States, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/en-us/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-language-navigation__nav__list-item cmp-language-navigation__nav__list-item--langcode-en cmp-language-navigation__nav__list-item--level-0 cmp-language-navigation__nav__list-item--active">
+
+    <div class="country-flag">
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg' alt title height="20px" width="20px"/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/global.svg" alt title class=" lazyload" height="20px" width="20px"/>
+
+
+        <span class="country-name">Worldwide</span>
+    </div>
+    <div class="country-languages">
+
+            <a class="country-language ce-module-tracking
+                active-lang" href="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" hreflang="en" lang="en" locale-country="en-global" rel="alternate" title="English" aria-label="Language navigation, Worldwide, English" data-event-action="Country-locale selector" data-link-click="{&#34;eventCategory&#34;:&#34;/content/thoughtworks/global/en/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;,&#34;eventAction&#34;:&#34;Country-locale selector&#34;,&#34;eventLabel&#34;:&#34;English&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog/generative-ai/how-to-evaluate-an-LLM-system&#34;}" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="English" tabindex="0">English</a>
+
+
+    </div>
+
+    </li>
+
+    </ul>
+</div>
+</div>
+
+
+
+
+            </div>
+        </div>
+
+            <nav class="cmp-navigation main-header menu-item__content-link" itemscope itemtype="http://schema.org/SiteNavigationElement" aria-label="main menu">
+    <div class="nav-header-wrapper root-header">
+        <div class="cmp-navigation__group-wrapper">
+
+
+
+
+
+
+            <ul class="cmp-navigation__group ">
+
+
+
+
+
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/what-we-do" title="What we do" aria-label="What we do" role="button" aria-expanded="false" data-event-label="What we do" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link  " generic-tracking-disabled="true">What we do
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    <div class="nav-header-wrapper ">
+        <div class="cmp-navigation__group-wrapper">
+
+
+
+
+
+
+            <ul class="cmp-navigation__group what-we-do-menu">
+                <li class="cmp-navigation__item overview-cta">
+                    <a href="/what-we-do" data-event-action="what_we_do" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Go to overview" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;What we do&#34;,&#34;eventLabel&#34;:&#34;Go to Overview&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/what-we-do&#34;}">
+                        <span class="overview-cta-text">Go to overview</span>
+                        <span class="group-arrow-icon"></span>
+                    </a>
+                </li>
+
+    <div class='text-loader loading'><span></span></div>
+
+
+
+
+
+    <ul class="cmp-navigation__whatWeDo content">
+    </ul>
+    <script id="navigationTopicTemplate" type="text/x-jsrender">
+        <li  class="cmp-navigation__item cmp-navigation__item--level-1 {{:className}}">
+            {{if title}}<h3 class="nav-topic-title">{{:title}}</h3>{{/if}}
+            <ul>
+                {{for navigations}}
+                <li class="navigation-item">
+                    <a class="menu-item__link"
+                       data-event-action="{{:navigationParent}}"
+                       data-event-label="{{:label}}"
+                       data-event-category="{{:url}}"
+                       data-link-click='{{:dataLayerLinkClickData}}'
+                       href="{{:url}}"
+                       role="link"
+                       title="{{:label}}"
+                       aria-label="{{:label}}">
+                        {{:label}}
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                    {{if description}}<p class="nav-description">{{:description}}</p>{{/if}}
+                </li>
+                {{/for}}
+            </ul>
+        </li>
+    </script>
+
+
+
+
+            </ul>
+        </div>
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/ai/works" title="AI/works™" aria-label="AI/works™" role="link" data-event-label="AI/works™" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;AI/works™&#34;,&#34;eventLabel&#34;:&#34;AI/works™&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/ai/works&#34;}">AI/works™
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/clients" title="Who we work with" aria-label="Who we work with" role="button" aria-expanded="false" data-event-label="Who we work with" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link  " generic-tracking-disabled="true">Who we work with
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    <div class="nav-header-wrapper ">
+        <div class="cmp-navigation__group-wrapper">
+
+
+
+
+
+
+            <ul class="cmp-navigation__group ">
+                <li class="cmp-navigation__item overview-cta">
+                    <a href="/clients" data-event-action="who_we_work_with" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Go to overview" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Go to Overview&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients&#34;}">
+                        <span class="overview-cta-text">Go to overview</span>
+                        <span class="group-arrow-icon"></span>
+                    </a>
+                </li>
+
+
+
+
+
+
+    <ul class="cmp-navigation__nav-group">
+        <li class="cmp-navigation__item cmp-navigation__item--level-1">
+            <h3>Industries</h3>
+            <ul>
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Automotive" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Automotive&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/automotive&#34;}" href="/clients/automotive" aria-label="Automotive">
+                        Automotive
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Public Sector" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Public Sector&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/public-sector&#34;}" href="/clients/public-sector" aria-label="Public Sector">
+                        Public Sector
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Energy " data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Energy &#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/cleantech-energy-utilities&#34;}" href="/clients/cleantech-energy-utilities" aria-label="Energy ">
+                        Energy
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Media and Publishing" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Media and Publishing&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/media-publishing&#34;}" href="/clients/media-publishing" aria-label="Media and Publishing">
+                        Media and Publishing
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Retail and E-commerce" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Retail and E-commerce&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/retail-ecommerce&#34;}" href="/clients/retail-ecommerce" aria-label="Retail and E-commerce">
+                        Retail and E-commerce
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Financial Services and Insurance" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Financial Services and Insurance&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/financial-services-insurance&#34;}" href="/clients/financial-services-insurance" aria-label="Financial Services and Insurance">
+                        Financial Services and Insurance
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Not-for-profit" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Not-for-profit&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/not-for-profit&#34;}" href="/clients/not-for-profit" aria-label="Not-for-profit">
+                        Not-for-profit
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Travel and Transport" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Travel and Transport&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/travel-transport&#34;}" href="/clients/travel-transport" aria-label="Travel and Transport">
+                        Travel and Transport
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Healthcare and Life Sciences" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Healthcare and Life Sciences&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/healthcare-and-life-sciences&#34;}" href="/clients/healthcare-and-life-sciences" aria-label="Healthcare and Life Sciences">
+                        Healthcare and Life Sciences
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Utilities" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Utilities&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/power-and-utilities&#34;}" href="/clients/power-and-utilities" aria-label="Utilities">
+                        Utilities
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="menu-item__link" data-event-action="insights" data-event-label="Manufacturing and Engineering" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Who we work with&#34;,&#34;eventLabel&#34;:&#34;Manufacturing and Engineering&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/clients/manufacturing-and-engineering&#34;}" href="/clients/manufacturing-and-engineering" aria-label="Manufacturing and Engineering">
+                        Manufacturing and Engineering
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+
+
+            </ul>
+        </div>
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/insights" title="Insights" aria-current="page" aria-label="Insights" role="button" aria-expanded="false" data-event-label="Insights" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link active-anchors " generic-tracking-disabled="true">Insights
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    <div class="nav-header-wrapper ">
+        <div class="cmp-navigation__group-wrapper">
+
+
+
+
+
+
+            <ul class="cmp-navigation__group insights-menu">
+                <li class="cmp-navigation__item overview-cta">
+                    <a href="/insights" data-event-action="insights" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Go to overview" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Go to Overview&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights&#34;}">
+                        <span class="overview-cta-text">Go to overview</span>
+                        <span class="group-arrow-icon"></span>
+                    </a>
+                </li>
+
+    <div class='text-loader loading'><span></span></div>
+
+
+
+
+        <ul class="cmp-navigation__insights" data-nav-api-path="/rest/navigation/{{countryLocale}}">
+
+                <li class="cmp-navigation__item cmp-navigation__item--level-1">
+                    <h3>Publications and Tools</h3>
+                    <ul>
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Technology Radar" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Technology Radar&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/radar&#34;}" href="/radar" aria-label="Technology Radar">
+                                Technology Radar
+                                <p>An opinionated guide to today&#39;s technology landscape</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Perspectives" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Perspectives&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/perspectives&#34;}" href="/perspectives" aria-label="Perspectives">
+                                Perspectives
+                                <p>A no-nonsense publication for digital leaders</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Decoder" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Decoder&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/decoder&#34;}" href="/insights/decoder" aria-label="Decoder">
+                                Decoder
+                                <p>The business execs&#39; A-Z guide to technology</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Looking Glass" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Looking Glass&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/looking-glass&#34;}" href="/insights/looking-glass" aria-label="Looking Glass">
+                                Looking Glass
+                                <p>Bringing the tech-led business changes into focus</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="cmp-navigation__item cmp-navigation__item--level-1">
+                    <h3>All Insights</h3>
+                    <ul>
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Articles" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Articles&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/articles&#34;}" href="/insights/articles" aria-label="Articles">
+                                Articles
+                                <p>In-depth insights to help your business grow</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Blogs" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Blogs&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog&#34;}" href="/insights/blog" aria-label="Blogs">
+                                Blogs
+                                <p>Expert advice on design, engineering, AI and careers </p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Books" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Books&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/books&#34;}" href="/insights/books" aria-label="Books">
+                                Books
+                                <p>Explore our extensive library to keep learning</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+
+                        <li class="insights-item">
+                            <a class="menu-item__link" data-event-action="insights" data-event-label="Podcasts" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Insights&#34;,&#34;eventLabel&#34;:&#34;Podcasts&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/podcasts&#34;}" href="/insights/podcasts" aria-label="Podcasts">
+                                Podcasts
+                                <p>Conversations on the latest in business and tech</p>
+                                <span class="item-content-arrow-icon"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+        </ul>
+
+
+
+
+
+
+
+            </ul>
+        </div>
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/engineering" title="Engineering" aria-label="Engineering" role="link" data-event-label="Engineering" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Engineering&#34;,&#34;eventLabel&#34;:&#34;Engineering&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/engineering&#34;}">Engineering
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/careers" title="Careers" aria-label="Careers" role="button" aria-expanded="false" data-event-label="Careers" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link  " generic-tracking-disabled="true">Careers
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    <div class="nav-header-wrapper ">
+        <div class="cmp-navigation__group-wrapper">
+
+
+
+
+
+
+            <ul class="cmp-navigation__group ">
+                <li class="cmp-navigation__item overview-cta">
+                    <a href="/careers" data-event-action="careers" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Go to overview" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Go to Overview&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers&#34;}">
+                        <span class="overview-cta-text">Go to overview</span>
+                        <span class="group-arrow-icon"></span>
+                    </a>
+                </li>
+
+
+
+
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/our-process" title="Application Process" aria-label="Application Process" role="link" data-event-label="Application Process" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Application Process&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/our-process&#34;}">Application Process
+            <p>What to expect as you interview with us</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/consultant-life" title="Consultant Life" aria-label="Consultant Life" role="link" data-event-label="Consultant Life" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Consultant Life&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/consultant-life&#34;}">Consultant Life
+            <p>Learn what life is like as a Thoughtworker</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/graduates" title="Graduates and Career Changers" aria-label="Graduates and Career Changers" role="link" data-event-label="Graduates and Career Changers" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Graduates and Career Changers&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/graduates&#34;}">Graduates and Career Changers
+            <p>Thoughtworks University: Preparing future leaders</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/jobs" title="Search Jobs" aria-label="Search Jobs" role="link" data-event-label="Search Jobs" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Search Jobs&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/jobs&#34;}">Search Jobs
+            <p>Find open positions in your region</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/access" title="Stay Connected" aria-label="Stay Connected" role="link" data-event-label="Stay Connected" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Stay Connected&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/access&#34;}">Stay Connected
+            <p>Sign up for our monthly newsletter</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/learning-and-development" title="Learning and Development" aria-label="Learning and Development" role="link" data-event-label="Learning and Development" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Learning and Development&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/learning-and-development&#34;}">Learning and Development
+            <p>Explore how we support career growth</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-1">
+
+
+        <a href="/careers/benefits" title="Benefits" aria-label="Benefits" role="link" data-event-label="Benefits" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="careers" class="cmp-navigation__item-link menu-item__link  " data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Careers&#34;,&#34;eventLabel&#34;:&#34;Benefits&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/careers/benefits&#34;}">Benefits
+            <p>See how we take care of our people</p>
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+            </ul>
+        </div>
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/about-us" title="About" aria-label="About" role="button" aria-expanded="false" data-event-label="About" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" class="cmp-navigation__item-link menu-item__link  " generic-tracking-disabled="true">About
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    <div class="nav-header-wrapper ">
+        <div class="cmp-navigation__group-wrapper">
+
+
+
+
+
+
+            <ul class="cmp-navigation__group about-menu">
+                <li class="cmp-navigation__item overview-cta">
+                    <a href="/about-us" data-event-action="about" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Go to overview" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;About&#34;,&#34;eventLabel&#34;:&#34;Go to Overview&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/about-us&#34;}">
+                        <span class="overview-cta-text">Go to overview</span>
+                        <span class="group-arrow-icon"></span>
+                    </a>
+                </li>
+
+    <div class='text-loader loading'><span></span></div>
+
+
+
+
+    <ul class="cmp-navigation__aboutUs content">
+    </ul>
+    <script id="navigationTopicTemplate" type="text/x-jsrender">
+        <li  class="cmp-navigation__item cmp-navigation__item--level-1 {{:className}}">
+            {{if title}}<h3 class="nav-topic-title">{{:title}}</h3>{{/if}}
+            <ul>
+                {{for navigations}}
+                <li class="navigation-item">
+                    <a class="menu-item__link"
+                       data-event-action="{{:navigationParent}}"
+                       data-event-label="{{:label}}"
+                       data-event-category="{{:url}}"
+                       data-link-click='{{:dataLayerLinkClickData}}'
+                       href="{{:url}}"
+                       role="link"
+                       title="{{:label}}"
+                       aria-label="{{:label}}">
+                        {{:label}}
+                        <span class="item-content-arrow-icon"></span>
+                    </a>
+                    {{if description}}<p class="nav-description">{{:description}}</p>{{/if}}
+                </li>
+                {{/for}}
+            </ul>
+        </li>
+    </script>
+
+
+
+
+
+            </ul>
+        </div>
+    </div>
+
+    </li>
+
+
+
+    <li class="cmp-navigation__item cmp-navigation__item--level-0">
+
+
+        <a href="/contact-us" title="Contact" aria-label="Contact" role="link" data-event-label="Contact" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-action="contact" class="cmp-navigation__item-link menu-item__link   contact" data-link-click="{&#34;eventCategory&#34;:&#34;Mega Menu Clicks&#34;,&#34;eventAction&#34;:&#34;Contact&#34;,&#34;eventLabel&#34;:&#34;Contact&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/contact-us&#34;}">Contact
+
+            <span class="item-content-arrow-icon"></span>
+        </a>
+
+
+
+    </li>
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+
+
+        <div class="cmp-header__right-section aem-responsive-grid">
+
+
+    <div class="search-form">
+        <div class="search-btn">
+            <button id="search-submit-btn" class="search-submit-button">Search</button>
+        </div>
+        <div class="standalone-search-box-wrapper" data-search-config-api-url='https://www.thoughtworks.com/rest/search/config' data-search-placeholder="Type to search..." data-popular-searches="Popular searches" data-search-text="Search" data-country-locale="en-global" data-search-page-path="https://www.thoughtworks.com/search" data-title="Enter any search keyword to search thoughtworks.com">
+        </div>
+        <div class="reset-btn">
+            <button id="search-reset-btn">Close</button>
+        </div>
+    </div>
+
+
+
+
+                <div class="tai-search">
+                    <a href="https://www.thoughtworks.com/tai" id="tai-search-btn" aria-label="Ask Tai, the Thoughtworks AI assistant" class="tai-search-button">Ask Tai</a>
+                </div>
+
+        </div>
+    </div>
+</header>
+</div>
+
+
+</div>
+</div>
+
+
+</div>
+
+</div></div>
+  </div>
+</div>
+
+
+</div>
+
+                              <main class="compensate-header-height--long placeholder-content-height">
+
+
+
+
+
+
+
+
+                              <div class="responsivegrid">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--medium-only--12 aem-Grid--small-only--12 ">
+
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div id="container-9c873b21d5" class="cmp-container">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="herobanner aem-GridColumn aem-GridColumn--default--12"><div class='hero-banner-wrapper aem-Grid'>
+    <div class='hero-banner small-banner hero-banner-regular  aem-Grid aem-Grid--12 aem-Grid--default--12' style="background-color:#163c4d;
+         background-image:url(); background-size: cover;
+         background-position: center; background-repeat: no-repeat;">
+
+
+
+
+        <div class='hero-banner__container'>
+
+
+
+
+
+  <div class='hero-banner__image hero-banner__image--desktop-only play-pause-show-hide'>
+    <picture>
+
+        <source data-srcset='https://s7d1.scene7.com/is/image/thoughtworks/in_banner_blogs:360?wid=360&amp;hei=300&amp;qlt=90%2C0&amp;resMode=bicub&amp;op_usm=1.75%2C0.3%2C2%2C0' media="(max-width: 360px)"/>
+
+        <source data-srcset='https://s7d1.scene7.com/is/image/thoughtworks/in_banner_blogs:728?wid=768&amp;hei=300&amp;qlt=90%2C0&amp;resMode=bicub&amp;op_usm=1.75%2C0.3%2C2%2C0' media="(max-width: 728px)"/>
+
+        <source data-srcset='https://s7d1.scene7.com/is/image/thoughtworks/in_banner_blogs:1024?wid=1024&amp;hei=300&amp;qlt=90%2C0&amp;resMode=bicub&amp;op_usm=1.75%2C0.3%2C2%2C0' media="(max-width: 1024px)"/>
+
+        <source data-srcset='https://s7d1.scene7.com/is/image/thoughtworks/in_banner_blogs:1440?wid=1440&amp;hei=300&amp;qlt=90%2C0&amp;resMode=bicub&amp;op_usm=1.75%2C0.3%2C2%2C0' media="(max-width: 1440px)"/>
+
+        <source data-srcset='https://s7d1.scene7.com/is/image/thoughtworks/in_banner_blogs:1800?wid=1800&amp;hei=300&amp;qlt=90%2C0&amp;resMode=bicub&amp;op_usm=1.75%2C0.3%2C2%2C0' media="(max-width: 1800px)"/>
+
+        <source data-srcset='https://s7d1.scene7.com/is/image/thoughtworks/in_banner_blogs:2550?wid=2550&amp;hei=400&amp;qlt=90%2C0&amp;resMode=bicub&amp;op_usm=1.75%2C0.3%2C2%2C0'/>
+
+      <noscript>
+        <img alt='' title='' src="/content/dam/thoughtworks/images/photography/banner-image/insights/in_banner_blogs.jpg"/>
+      </noscript>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class='lazyload' alt='' title='' data-src="/content/dam/thoughtworks/images/photography/banner-image/insights/in_banner_blogs.jpg" itemprop="contentUrl"/>
+    </picture>
+
+  <div class='play-pause-container hide' data-autoplay='true'>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/banner-image/insights/in_banner_blogs.jpg' data-mobile-image='/content/dam/thoughtworks/images/photography/banner-image/insights/in_banner_blogs.jpg' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+  </div>
+
+
+
+        </div>
+
+        <div class='hero-banner__overlay aem-responsive-grid'>
+            <div class='hero-banner__overlay__container aem-Grid aem-Grid--12'>
+
+                <div class='aem-GridColumn aem-GridColumn--12'>
+                    <h1 class='hero-banner__overlay__container__title'>
+                        How to evaluate an LLM system
+                    </h1>
+                </div>
+                <div class='hero-banner__overlay__container__subtitle aem-GridColumn aem-GridColumn--large--11 aem-GridColumn--medium--10 aem-GridColumn--small--12'>
+                    <span>A guide to implementing AI evals</span>
+                </div>
+
+
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+    </div>
+
+
+</div>
+<div class="backNavigation aem-GridColumn aem-GridColumn--default--12">
+  <div class="backNavigation__wrapper ">
+    <div class='backNavigation__container'>
+      <div class='back-navigation aem-Grid aem-responsive-grid'>
+        <div class='back-navigation__navigation'>
+          <noscript>
+            <a class='ce-module-tracking back-navigation__link' data-event-action='Back navigation' href='/engineering' aria-label='Engineering stack' data-link-click='{&#34;eventCategory&#34;:&#34;Sub Navigation&#34;,&#34;eventAction&#34;:&#34;Breadcrumb&#34;,&#34;eventLabel&#34;:&#34;Engineering stack&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/engineering&#34;}'>
+              <span class='cta-arrow'></span>
+              <span class='backNavText'>Engineering Stack</span>
+              <span class='backNavTextMobile'>Back</span>
+            </a>
+          </noscript>
+          <a class='ce-module-tracking back-navigation__link back-navigation__link-hide' data-event-action='Back navigation' href='/engineering' aria-label='Engineering stack' data-link-click='{&#34;eventCategory&#34;:&#34;Sub Navigation&#34;,&#34;eventAction&#34;:&#34;Breadcrumb&#34;,&#34;eventLabel&#34;:&#34;Engineering stack&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/engineering&#34;}' data-back-i18n="Back to hub">
+            <span class='cta-arrow'></span>
+            <span class='backNavText'>Engineering Stack</span>
+            <span class='backNavTextMobile'>Back</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="social-share-container">
+      <button class='share-btn hide'>
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/share-fill.svg' alt='Social share button' title='Social share'/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/share-fill.svg" alt='Social share button' title='Social share' class="social-share-icon lazyload"/>
+
+
+      </button>
+      <div class='overlay-container hide'>
+        <div class='shareaholic-canvas' data-app='share_buttons' data-app-id="33172986"></div>
+        <button class='share-btn_mobile-close-btn'>Close</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+</div>
+<div class="tags aem-GridColumn aem-GridColumn--default--12">
+<ul class="aem-responsive-grid cmp-tags" role="region" aria-label="Secondary navigation">
+
+         <li>
+             <a class="cmp-tags__link ce-module-tracking" href="https://www.thoughtworks.com/what-we-do/emerging-technology/genai" data-event-action="Tags - CTA click" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Generative AI" data-link-click="{&#34;eventCategory&#34;:&#34;Sub Navigation&#34;,&#34;eventAction&#34;:&#34;Tags&#34;,&#34;eventLabel&#34;:&#34;Generative AI&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/what-we-do/emerging-technology/genai&#34;}">
+                 Generative AI
+             </a>
+         </li>
+
+         <li>
+             <a class="cmp-tags__link ce-module-tracking" href="https://www.thoughtworks.com/machine-learning-artifical-intelligence" data-event-action="Tags - CTA click" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="AI and ML" data-link-click="{&#34;eventCategory&#34;:&#34;Sub Navigation&#34;,&#34;eventAction&#34;:&#34;Tags&#34;,&#34;eventLabel&#34;:&#34;AI and ML&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/machine-learning-artifical-intelligence&#34;}">
+                 AI and ML
+             </a>
+         </li>
+
+         <li>
+             <a class="cmp-tags__link ce-module-tracking" href="/insights/blog" data-event-action="Tags - CTA click" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Blog" data-link-click="{&#34;eventCategory&#34;:&#34;Sub Navigation&#34;,&#34;eventAction&#34;:&#34;Tags&#34;,&#34;eventLabel&#34;:&#34;Blog&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog&#34;}">
+                 Blog
+             </a>
+         </li>
+
+</ul>
+
+
+
+
+</div>
+<div class="aiSummarization aem-GridColumn aem-GridColumn--default--12"><div class="cmp-ai-summarization aem-responsive-grid-text-block aem-responsive-grid">
+
+
+</div>
+
+
+
+</div>
+<div class="authorAndDate list aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid author-dates">
+    <div class="aem-responsive-grid">
+        <div class="aem-responsive-grid-text-block">
+            <div class="author-dates__authors">
+                <span>By </span>
+
+
+                    <div class="author-dates__authors__name">
+                        <a href="/profiles/j/jem-joseph-elias" class="author-dates__authors__profile-link">Jem Joseph Elias</a>
+
+                        <span>&nbsp;and</span>
+                    </div>
+
+
+                    <div class="author-dates__authors__name">
+                        <a href="/profiles/k/Karrtik-Iyer" class="author-dates__authors__profile-link">Karrtik Iyer</a>
+
+
+                    </div>
+
+            </div>
+            <div class="author-dates__published">
+                <span>
+                    Published: March 28, 2025&nbsp;
+                </span>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div id="container-096d395592" class="cmp-container">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#ffffff;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#ffffff;">
+                    <p>Evaluating large language model (LLM) based applications is inherently challenging due to the unique nature of these systems. Unlike traditional software applications, where outputs are deterministic and predictable, LLMs generate outputs that can vary each time they are run, even with the same input. This variability arises from the probabilistic nature of these models, which means there is no single correct output for any given input. Consequently, testing LLM-based applications requires specialized evaluation techniques — known today as ‘evals’ — to ensure they meet performance and reliability standards.</p>
+<p> </p>
+<h2>Why are evals so critical?</h2>
+<h2> </h2>
+<p>There are a number of reasons AI evals are so important. Broadly speaking, there are four key ways they are valuable:</p>
+<p> </p>
+<p style="margin-left: 40.0px;"><b>1. They establish performance standards.</b></p>
+<p>Evaluation helps establish performance standards for LLM systems, guiding the development process by providing directional outcomes for design choices and hyperparameters. By setting benchmarks, developers can measure the effectiveness of different approaches and make informed decisions to enhance the model’s performance.</p>
+<p> </p>
+<p style="margin-left: 40.0px;"><b>2. They can help ensure consistent and reliable outputs.</b></p>
+<p>Consistency and reliability are vital for the practical deployment of LLM systems. Regular evaluations help identify and mitigate issues that could lead to unpredictable or erroneous outputs. Ensuring the system produces stable and dependable results builds trust and confidence among users and stakeholders.</p>
+<p> </p>
+<p style="margin-left: 40.0px;"><b>3. They provide insight to guide improvement.</b></p>
+<p>Continuous evaluation provides valuable insights into how the LLM system is performing. It highlights areas where the system excels and where it falls short, offering opportunities for targeted improvements. By understanding the strengths and weaknesses of the model, developers can refine and optimize the system for better performance.</p>
+<p> </p>
+<p style="margin-left: 40.0px;"><b>4. They enable regression testing.</b></p>
+<p>When changes are made to an LLM system —whether in prompts, design choices or underlying algorithms — regression testing becomes essential. Evaluation ensures that these changes do not deteriorate the quality of the output. It verifies that new updates maintain or enhance the system’s performance, preventing unintended consequences and preserving the integrity of the application.</p>
+<p><br />
+Evaluating LLM systems can be broadly divided into two categories: pre-deployment evaluations and production evaluations. Each category serves distinct purposes and is crucial at different stages of the development and deployment lifecycle.</p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#ffffff;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#ffffff;">
+                    <p> </p>
+<h2>Pre-deployment evaluations</h2>
+<h2> </h2>
+<p>Pre-deployment evaluations focus on assessing LLM systems during the development stage. This phase is critical for shaping the performance and reliability of the system before it goes live. Here’s why pre-deployment evaluations are essential:</p>
+<p> </p>
+<p>1. <b>Performance measurement and benchmarking:</b></p>
+<p>During the development stage, evaluating your LLM system provides a clear measure of its performance. By using a variety of metrics and evaluation techniques, developers can benchmark the system’s capabilities. This benchmarking helps in comparing different versions of the model and understanding the impact of various architectural and design choices. By identifying strengths and weaknesses early on, developers can make informed decisions to enhance efficiency, accuracy, and overall performance.</p>
+<p> </p>
+<p>2. <b>Ensuring regression-free updates:</b></p>
+<p>As the system undergoes continuous development, changes in the codebase, model parameters, or data can inadvertently introduce regressions — unintended reductions in performance or accuracy. Regular pre-deployment evaluations help ensure each modification improves or at least maintains performance standards.</p>
+<p> </p>
+<p> </p>
+<h2>How to perform a pre-deployment evaluation</h2>
+<p> </p>
+<p>To perform a pre-deployment evaluation, here are the steps you need to follow:</p>
+<p> </p>
+<p> </p>
+<h3><b>Create a ground truth dataset for evaluation</b></h3>
+<p> </p>
+<p>The first and perhaps most critical step in evaluating LLM systems is creating a robust ground truth dataset. This dataset comprises a set of question-answer pairs generated by expert human users. These essentially serve as a benchmark for evaluating the LLM’s performance.</p>
+<p> </p>
+<p>Ground truth data is essential because it provides a reference point against which the model’s outputs can be compared. It should be representative of the type of questions that end users are likely to ask in production and include a diverse range of possible questions to cover different scenarios and contexts. </p>
+<p> </p>
+<p>Creating ground truth data requires the expertise of human users who have a deep understanding of the business domain and user behaviors. These experts can accurately predict the kinds of questions users will ask and provide the best answers. This level of understanding and contextual knowledge is something LLMs, despite their advanced capabilities, may lack.</p>
+<p> </p>
+<h4>Can LLMs create a ground truth?</h4>
+<p> </p>
+<p>Can LLMs generate ground truth? While LLMs can assist in generating ground truth data, they should not be solely relied upon for this task. Here’s why:</p>
+<p> </p>
+<ul>
+<li><p><b>They don't understand user behavior:</b></p>
+</li>
+</ul>
+<p>LLMs do not understand user behavior and the specific context of your business domain. They can generate plausible questions and answers, but these may not accurately reflect the types of queries your users will ask or the answers that will be most useful to them.</p>
+<ul>
+<li><p><b>They need human oversight:</b></p>
+</li>
+</ul>
+<p>Human experts are necessary to review and refine the questions and answers generated by LLMs. They ensure the dataset is realistic, contextually accurate and valuable for end users.</p>
+<ul>
+<li><p><b>It's vital to ensure quality and relevance:</b></p>
+</li>
+</ul>
+<p>The quality of the ground truth dataset is paramount. Human oversight guarantees that the questions and answers are not only relevant but also adhere to the business’s standards and user expectations.</p>
+<p> </p>
+<p><i>Here is a good <a href="https://huggingface.co/datasets/rag-datasets/rag-mini-bioasq?row=0" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">example</a> of a ground truth data set for a RAG application. In addition to the query and answer, this data set provides the different  passages relevant to the query from the knowledge base.</i></p>
+<h3> </h3>
+<h3><b>Identify the relevant metrics for your LLM system</b></h3>
+<p> </p>
+<p>Selecting the appropriate evaluation metric is crucial for assessing the performance of LLM systems. The choice of metric depends on the specific use case of the LLM system, because different applications may require different aspects of the model’s performance to be measured. </p>
+<p> </p>
+<p>Here are some sample evaluation metrics and their definitions:</p>
+<p> </p>
+<ol>
+<li><p><b>Answer relevancy</b></p>
+</li>
+</ol>
+<ul>
+<li><p><b>Definition</b>: This metric measures how relevant the provided answer is to the given question. It evaluates whether the response directly addresses the query and provides useful and pertinent information.</p>
+</li>
+<li><p><b>Importance</b>: Ensuring that the model’s answers are relevant helps maintain user satisfaction and trust in the system. Irrelevant answers can confuse or frustrate users, diminishing the value of the application.</p>
+<p> </p>
+<p><b>2. Coherence</b></p>
+</li>
+</ul>
+<ul>
+<li><p><b>Definition</b>: Coherence assesses the logical flow and clarity of the generated text. It checks whether the response is internally consistent and makes sense as a whole.</p>
+</li>
+<li><p><b>Importance</b>: Coherent responses are easier for users to understand and follow. This metric is vital for applications where clarity and comprehensibility are essential, such as customer support or educational tools.</p>
+<p> </p>
+<p> </p>
+<p><b>3. Contextual relevance</b></p>
+</li>
+</ul>
+<ul>
+<li><p><b>Definition</b>: This metric measures how well the model’s output aligns with the broader context provided. It evaluates whether the response appropriately considers the surrounding text or conversation.</p>
+</li>
+<li><p><b>Importance</b>: Contextual relevance ensures that the model’s responses are appropriate and meaningful within the given context. This is critical for maintaining the continuity and relevance of conversations or content.</p>
+<p> </p>
+<p> </p>
+<p><b>4. Responsibility metrics</b></p>
+</li>
+</ul>
+<ul>
+<li><p><b>Definition</b>: Responsibility metrics assess the ethical and appropriate nature of the model’s output. This includes checking for biases, harmful content and compliance with ethical standards.</p>
+</li>
+<li><p><b>Importance</b>: Ensuring responsible AI usage is crucial to prevent the spread of misinformation, harmful stereotypes, and unethical content. These metrics help build trust and ensure that the LLM system adheres to societal and ethical norms.</p>
+<p> </p>
+<p>5. <a href="https://docs.google.com/presentation/d/1yxZ2SzWfEev8PzDanlHBneF5iJ1qwnTFu-2_Cr1xXs0/edit?usp=sharing" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out"><b>RAG evaluation metrics</b></a></p>
+</li>
+</ul>
+<p>The RAG triad consists of the below metrics:</p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="inlineimage aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-inline-image" style="background-color: #ffffff;
+     color:#000000;">
+  <div class="aem-responsive-grid">
+
+
+
+    <div class="aem-Grid inlineimage aem-responsive-grid-text-block" data-title='RAG evaluation metrics'>
+
+        <figure class='inline-image__link__desktop'>
+          <div class='inline-image__link__desktop__image__play-pause play-pause-show-hide'>
+
+
+  <noscript>
+    <img src='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval1.png' alt='RAG evaluation metrics' title/>
+  </noscript>
+  <img data-src="/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval1.png" alt='RAG evaluation metrics' title class="inline-image__image  aem-responsive-grid-text-block lazyload"/>
+
+  <div class='play-pause-container hide' data-autoplay>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval1.png' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+          </div>
+
+        </figure>
+        <figure class='inline-image__link__mobile'>
+          <div class='inline-image__link__mobile__image__play-pause play-pause-show-hide'>
+
+
+  <noscript>
+    <img src='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval1.png' alt='RAG evaluation metrics' title/>
+  </noscript>
+  <img data-src="/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval1.png" alt='RAG evaluation metrics' title class="inline-image__image--mobile  aem-responsive-grid-text-block lazyload"/>
+
+  <div class='play-pause-container hide' data-autoplay>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval1.png' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+
+          </div>
+
+        </figure>
+
+    </div>
+  </div>
+</div>
+
+
+</div>
+<div class="table text aem-GridColumn aem-GridColumn--default--12"><div class="aem-responsive-grid aem-Grid cmp-custom-table">
+
+
+    <div class="headerFirstRow " data-header-style="headerFirstRow" data-alt-text="Metrics">
+        <table cellpadding="1" cellspacing="0" border="0">
+<tbody><tr><td style="text-align: center;"><b>Generation metrics</b></td>
+<td><p style="text-align: center;"><b>Retrieval metrics</b></p>
+</td>
+</tr><tr><td><p style="text-align: center;"> </p>
+<p style="text-align: center;"><b>Faithfulness</b></p>
+<p style="text-align: center;">How factually accurate the generated answer is</p>
+<p> </p>
+</td>
+<td><p style="text-align: center;"><b>Context precision</b></p>
+<p style="text-align: center;">The signal to noise ratio of retrieved context</p>
+</td>
+</tr><tr><td><p style="text-align: center;"> </p>
+<p style="text-align: center;"><b>Answer relevancy</b></p>
+<p style="text-align: center;">How relevant is the generated answer to the question</p>
+<p> </p>
+</td>
+<td><p style="text-align: center;"><b>Context recall</b></p>
+<p style="text-align: center;">Can it retrieve all relevant information required to answer the question</p>
+</td>
+</tr></tbody></table>
+
+    </div>
+
+    <div class="view-more-cta " style="background-color:;">
+        <a href="javascript:void(0)" role="button" aria-expanded="false">
+            <div class="view-more__txt" style="color:;">Expand table</div>
+            <span class="view-more__icon"></span>
+        </a>
+    </div>
+    <div class="view-less-cta " style="background-color:;">
+        <a href="javascript:void(0)" role="button" aria-expanded="true">
+            <span class="view-less__icon"></span>
+            <div class="view-less__txt" style="color:;">Collapse table</div>
+        </a>
+    </div>
+
+
+</div>
+
+
+
+</div>
+<div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#ffffff;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#ffffff;">
+                    <p><b>Task-specific metrics</b></p>
+<p> </p>
+<p>While the above sample metrics can be used across use cases and tasks, you will need some metrics which are more attuned to the particular task you are performing.  Task-specific metrics evaluate the model’s performance on particular tasks, tailored to the specific requirements of the application. Examples include metrics for summarization, translation and sentiment analysis.</p>
+<p> </p>
+<p><b>Why task-specific metrics are necessary</b></p>
+<p> </p>
+<p>Most evaluation metrics are generic and provide a broad assessment of the LLM system’s performance. However, to understand how well the system performs specific tasks, custom metrics tailored to the task at hand are needed. Task-specific metrics offer detailed insights into the model’s effectiveness in implementing particular functionalities, ensuring the LLM system meets the unique requirements of each application.</p>
+<p> </p>
+<p>For example, for abstractive summarization tasks, <a href="https://arxiv.org/abs/1908.08960" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">Kryscinski et al. (2019)</a> propose the below:</p>
+<p> </p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="table text aem-GridColumn aem-GridColumn--default--12"><div class="aem-responsive-grid aem-Grid cmp-custom-table">
+
+
+    <div class="headerFirstRow " data-header-style="headerFirstRow" data-alt-text="Task metrics">
+        <p> </p>
+<table cellpadding="1" cellspacing="0" border="0">
+<tbody><tr><td style="text-align: center;"><b>Metric</b></td>
+<td style="text-align: center;"><b>Detail</b></td>
+</tr><tr><td>Fluency</td>
+<td><p>How grammatical and readable the summary is</p>
+</td>
+</tr><tr><td>Coherence</td>
+<td><p>How well the summary flows and connects ideas</p>
+</td>
+</tr><tr><td>Consistency</td>
+<td><p> </p>
+<p>Whether the summary is factually consistent with the source</p>
+<p> </p>
+</td>
+</tr><tr><td>Relevance</td>
+<td>How well the summary captures the key ideas of the source</td>
+</tr></tbody></table>
+
+    </div>
+
+    <div class="view-more-cta " style="background-color:;">
+        <a href="javascript:void(0)" role="button" aria-expanded="false">
+            <div class="view-more__txt" style="color:;">Expand table</div>
+            <span class="view-more__icon"></span>
+        </a>
+    </div>
+    <div class="view-less-cta " style="background-color:;">
+        <a href="javascript:void(0)" role="button" aria-expanded="true">
+            <span class="view-less__icon"></span>
+            <div class="view-less__txt" style="color:;">Collapse table</div>
+        </a>
+    </div>
+
+
+</div>
+
+
+
+</div>
+<div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#ffffff;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#ffffff;">
+                    <h3><b>Calculate the score for each of your defined metrics against ground truth</b></h3>
+<p> </p>
+<p>The next step in evaluating your LLM system involves calculating the scores for each defined metric against your ground truth. For each question in your ground truth dataset, use the answer generated by the LLM system to compute the respective metric. If one or more metrics yield unsatisfactory results, make necessary adjustments to your LLM system to improve those metrics. Libraries like DeepEval and Relari-ai use NLP libraries to compare your LLM responses against the ground truth and calculate these metrics. The metrics are calculated by leveraging LLMs, other NLP models or traditional code functions. </p>
+<p> </p>
+<p>It is important to make metric driven decisions about the design of your LLM systems based on the observed metrics. For example, a low recall for questions expecting short factual answers might require you to reduce your chunk sizes. A low precision even at high values of K, might benefit from reranking of your retrieved chunks. Similarly, the different elements of your LLM system workflow such as prompts, inference parameters, chunking strategy, retrieval mechanisms, choice of embeddings etc should be optimized based on the metrics. </p>
+<p> </p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#edf1f3;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#edf1f3;">
+                    <p>There is an emerging trend to use a strong LLM (e.g., GPT-4) as a reference-free (ground truth free) metric to evaluate generations from other LLMs. This is sometimes referred to as “LLM-as-judge.” The <a href="https://arxiv.org/abs/2303.16634" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">G-eval framework</a> is a good example of this. The paper argues that, when used via this framework, GPT 4 has a strong correlation with human evaluators. Similar arguments have been made in papers by <a href="https://arxiv.org/abs/2306.05685" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">Vicuna</a> and <a href="https://arxiv.org/abs/2305.14314" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">QLoRA</a>.</p>
+<p> </p>
+<p>However, the reliability and granularity from using a ground truth for evals is much better than using an evaluator LLM as detailed in this <a href="https://blog.relari.ai/a-practical-guide-to-rag-pipeline-evaluation-part-1-27a472b09893" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">blog</a>. Additionally, some of the metrics like context recall cannot be measured without ground truth.</p>
+<p> </p>
+<p>In conclusion, while LLMs can provide valuable directional insights and help streamline the evaluation process, they cannot completely replace the evaluations obtained from ground truth data. Ground truth evaluations, though labor-intensive, offer unmatched precision and reliability. Combining both approaches can be beneficial.</p>
+<p> </p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#ffffff;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#ffffff;">
+                    <h3>Make evals part of your deployment process</h3>
+<p> </p>
+<p>To ensure your LLM system consistently meets the required performance criteria, it’s essential to integrate evaluations as part of your deployment pipelines. This integration not only validates the model’s performance before deployment but also maintains quality and reliability throughout the development lifecycle.</p>
+<p> </p>
+<p>The tests run automatically with every commit and before a deployment release to ensure that code changes don’t introduce errors or degrade performance. <a href="https://machine-learning-made-simple.medium.com/how-to-build-unit-tests-for-llms-using-prompt-testing-f59c3826ed0e" target="_blank" aria-label="This is an external link. Opens in new tab" class="pop-out">This article</a> talks about writing unit test cases for LLMs in a fair amount of detail. </p>
+<p> </p>
+<p>In addition to running automated tests you have written, tools like Giskard can help run scans as part of your deployment pipelines to test your LLM on multiple aspects like harmfulness, hallucinations, and sensitive information. Below are some examples of automated tests implemented using Giskard to check for hallucinations and harmfulness. Giskard runs these tests as part of your deployment process.</p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+<div class="inlineimage aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-inline-image" style="background-color: #ffffff;
+     color:#000000;">
+  <div class="aem-responsive-grid">
+
+
+
+    <div class="aem-Grid inlineimage aem-responsive-grid-text-block" data-title='Tests '>
+
+        <figure class='inline-image__link__desktop'>
+          <div class='inline-image__link__desktop__image__play-pause play-pause-show-hide'>
+
+
+  <noscript>
+    <img src='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval2.png' alt='Tests ' title/>
+  </noscript>
+  <img data-src="/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval2.png" alt='Tests ' title class="inline-image__image  aem-responsive-grid-text-block lazyload"/>
+
+  <div class='play-pause-container hide' data-autoplay>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval2.png' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+          </div>
+
+        </figure>
+        <figure class='inline-image__link__mobile'>
+          <div class='inline-image__link__mobile__image__play-pause play-pause-show-hide'>
+
+
+  <noscript>
+    <img src='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval2.png' alt='Tests ' title/>
+  </noscript>
+  <img data-src="/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval2.png" alt='Tests ' title class="inline-image__image--mobile  aem-responsive-grid-text-block lazyload"/>
+
+  <div class='play-pause-container hide' data-autoplay>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval2.png' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+
+          </div>
+
+        </figure>
+
+    </div>
+  </div>
+</div>
+
+
+</div>
+<div class="inlineimage cmp__padding-top aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-inline-image" style="background-color: #ffffff;
+     color:#000000;">
+  <div class="aem-responsive-grid">
+
+
+
+    <div class="aem-Grid inlineimage aem-responsive-grid-text-block" data-title='Tests'>
+
+        <figure class='inline-image__link__desktop'>
+          <div class='inline-image__link__desktop__image__play-pause play-pause-show-hide'>
+
+
+  <noscript>
+    <img src='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval3.png' alt='Tests' title/>
+  </noscript>
+  <img data-src="/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval3.png" alt='Tests' title class="inline-image__image  aem-responsive-grid-text-block lazyload"/>
+
+  <div class='play-pause-container hide' data-autoplay>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval3.png' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+          </div>
+
+        </figure>
+        <figure class='inline-image__link__mobile'>
+          <div class='inline-image__link__mobile__image__play-pause play-pause-show-hide'>
+
+
+  <noscript>
+    <img src='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval3.png' alt='Tests' title/>
+  </noscript>
+  <img data-src="/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval3.png" alt='Tests' title class="inline-image__image--mobile  aem-responsive-grid-text-block lazyload"/>
+
+  <div class='play-pause-container hide' data-autoplay>
+    <canvas data-desktop-image='/content/dam/thoughtworks/images/photography/inline-image/insights/blog/blg_inline_LLMeval3.png' title></canvas>
+    <button class='pause-btn '>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/pause-icon.svg' alt='Pause' title='Pause'/>
+    </button>
+    <button class='play-btn hide'>
+      <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/play-icon.svg' alt='Play' title='Play'/>
+    </button>
+  </div>
+
+
+
+          </div>
+
+        </figure>
+
+    </div>
+  </div>
+</div>
+
+
+</div>
+<div class="textwithcta text aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cmp-text-wcta " style="background:#ffffff;" data-stagger-delay="0" data-initial-delay="0">
+
+    <div class="aem-responsive-grid">
+        <div class="cmp-text-wcta-container aem-responsive-grid-text-block">
+            <div class="cmp-text-wcta__content text-typography " style="color:#000000;">
+                <div class="text-container" style="background:#ffffff;">
+                    <p>A key point to note about automated tests for LLM systems is that we will need to write tests for the data preprocessing and ingestion stages also.</p>
+<h2> </h2>
+<h2>Post-deployment evaluations and data flywheels</h2>
+<p> </p>
+<p>To ensure your LLM system continues to perform optimally after deployment, it’s crucial to implement robust observability layers. These layers provide the necessary traces of input and output interactions, helping you understand where the system may be failing or underperforming.</p>
+<p> </p>
+<p> </p>
+<ul>
+<li>Monitoring the interactions allows you to capture real-time data on how the LLM system handles different questions and scenarios.</li>
+<li>Set up continuous monitoring to detect anomalies and performance issues.</li>
+<li>While automated tests provide continuous oversight, they are not sufficient on their own. Human evaluations are essential for capturing nuances and context that automated systems might miss.</li>
+<li>Schedule periodic evaluation sessions with domain experts to assess the LLM’s performance and provide feedback for improvement.</li>
+<li> Finally, create a feedback mechanism where users can report issues or provide feedback directly from the interface.</li>
+</ul>
+<h3> </h3>
+<h3>Data flywheels and continuous LLM enhancement</h3>
+<p> </p>
+<p>The concept of data flywheels is pivotal for the continuous enhancement of LLM systems. A data flywheel is a self-reinforcing loop that leverages data collected from operational environments to drive ongoing improvements in performance. For LLM systems, this translates to using real-time observations and feedback from production environments to refine your workflow, ensuring it becomes more accurate, relevant and effective over time. As discussed earlier, the insights from metrics can be used to make changes to the different components of your workflow ranging from chunking strategy to embeddings to prompts and retrieval methods.</p>
+<p> </p>
+<p>It’s important to note that any metrics you come up with are not static — they may need to be changed and adapted over time. This happens as you learn more about the end user behavior and identify new modes of use in production and failure scenarios.   </p>
+<p> </p>
+<p>By understanding how users interact with the system and where misunderstandings or inefficiencies occur, you can adjust your LLM system to be clearer, more specific and better aligned with user intent. Similarly, workflows can be streamlined to reduce friction and improve the overall user experience.</p>
+<p> </p>
+<p>The beauty of the data flywheel approach is its cyclical nature. As you implement improvements based on your observations, these changes will generate new data, offering fresh insights for further refinement. This creates a perpetually improving system that becomes more effective and efficient with each iteration.</p>
+<p> </p>
+<h2> </h2>
+<h2>Evals first: The key to building reliable LLM applications</h2>
+<p> </p>
+<p>To build reliable and high-performing LLM applications, shifting evaluations left in the development workflow isn’t just beneficial — it’s essential. By integrating an evals-driven approach from the start, teams can proactively identify gaps, improve their implementations and ensure alignment with user expectations early on. </p>
+<p> </p>
+<p><b>The choice of evaluation methods should be guided by the nature of the application and the desired user experience. That means it's crucial to consider what the right metrics and benchmarks are upfront. <i>Don’t treat evals as an afterthought — make them a cornerstone of your development process to build robust, user-centric AI applications.</i></b></p>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+
+
+</div>
+
+    </div>
+
+
+</div>
+<div class="disclaimer aem-GridColumn aem-GridColumn--default--12"><div class="cmp-disclaimer">
+
+        <div class="aem-responsive-grid">
+            <div class="aem-responsive-grid-text-block content text-typography">
+                <p class="cmp-disclaimer__text">Disclaimer: The statements and opinions expressed in this article are those of the author(s) and do not necessarily reflect the positions of Thoughtworks.</p>
+            </div>
+        </div>
+
+</div>
+
+
+
+</div>
+<div class="sharing cmp__padding-bottom aem-GridColumn--offset--small-only--0 aem-GridColumn--medium-only--none aem-GridColumn--default--hide aem-GridColumn--small-only--none aem-GridColumn aem-GridColumn--offset--medium-only--0 aem-GridColumn--default--12 aem-GridColumn--small-only--12 aem-GridColumn--offset--default--0 aem-GridColumn--medium-only--12">
+<div class="aem-Grid cmp-sharing">
+    <div class="aem-responsive-grid" style="text-align: center;">
+    	<div class="aem-responsive-grid-text-block">
+            <div class="addthis_inline_share_toolbox_jhfd"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+    <div id="container-d9960acc0e" class="cmp-container">
+
+        <div class="relatedcontentcards"><div style="background-color: #ffffff;" class="cmp-content-cards aem-Grid aem-GridColumn aem-GridColumn--default--12 padding-styles ">
+
+    <div class="animated-image-collection aem-responsive-grid padding-top">
+        <div class="padding-top">
+
+
+    <ul class="card-collection aem-Grid--small--12 aem-Grid--large--12" data-initial-cards="3" data-initial-cards-mobile="1" data-initial-cards-tablet="2" data-next-cards="3" data-total-cards="3">
+        <li class="cmp-content-card">
+            <a class="cmp-content-card__cta ce-module-tracking" href="/insights/blog/generative-ai/LLM-benchmarks,-evals,-and-tests" data-event-action="Generative AI" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="LLM benchmarks, evals and tests: A mental model" data-link-click="{&#34;eventCategory&#34;:&#34;Content Assets&#34;,&#34;eventAction&#34;:&#34;Generative AI&#34;,&#34;eventLabel&#34;:&#34;LLM benchmarks, evals and tests: A mental model&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog/generative-ai/LLM-benchmarks,-evals,-and-tests&#34;}" alt="LLM benchmarks, evals and tests: A mental model">
+
+  <div class='cmp-content-card__image '>
+
+
+      <noscript>
+        <img alt='' title='' src="/content/dam/thoughtworks/images/photography/abstract/insights/blog/abs_blogs_066.jpg"/>
+      </noscript>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class='lazyload' alt='' title='' data-src="/content/dam/thoughtworks/images/photography/abstract/insights/blog/abs_blogs_066.jpg" itemprop="thumbnail"/>
+
+
+
+  </div>
+
+                <div class="cmp-content-card__text card-bg-mist">
+                    <div class="cmp-content-card__text-content card-bg-mist">
+                        <div class="cmp-content-card__text__tag"><span>Generative AI</span></div>
+                        <div class="cmp-content-card__text__para">
+                            <div class="cmp-content-card__text__para-text" title="LLM benchmarks, evals and tests: A mental model">LLM benchmarks, evals and tests: A mental model
+                            <span class="pop-out-icon"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="cmp-content-card__text__link">
+                        <span class="cta-name">Learn more</span>
+                        <span class="cta-arrow"></span>
+                    </div>
+                </div>
+            </a>
+        </li>
+
+        <li class="cmp-content-card">
+            <a class="cmp-content-card__cta ce-module-tracking" href="/insights/blog/generative-ai/Evaluating-LLM-using-semantic-entropy" data-event-action="Generative AI" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Evaluating  LLMs using semantic entropy" data-link-click="{&#34;eventCategory&#34;:&#34;Content Assets&#34;,&#34;eventAction&#34;:&#34;Generative AI&#34;,&#34;eventLabel&#34;:&#34;Evaluating  LLMs using semantic entropy&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog/generative-ai/Evaluating-LLM-using-semantic-entropy&#34;}" alt="Evaluating  LLMs using semantic entropy">
+
+  <div class='cmp-content-card__image '>
+
+
+      <noscript>
+        <img alt='' title='' src="/content/dam/thoughtworks/images/photography/abstract/insights/blog/abs_blogs_038.jpg"/>
+      </noscript>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class='lazyload' alt='' title='' data-src="/content/dam/thoughtworks/images/photography/abstract/insights/blog/abs_blogs_038.jpg" itemprop="thumbnail"/>
+
+
+
+  </div>
+
+                <div class="cmp-content-card__text card-bg-mist">
+                    <div class="cmp-content-card__text-content card-bg-mist">
+                        <div class="cmp-content-card__text__tag"><span>Generative AI</span></div>
+                        <div class="cmp-content-card__text__para">
+                            <div class="cmp-content-card__text__para-text" title="Evaluating  LLMs using semantic entropy">Evaluating  LLMs using semantic entropy
+                            <span class="pop-out-icon"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="cmp-content-card__text__link">
+                        <span class="cta-name">Learn more</span>
+                        <span class="cta-arrow"></span>
+                    </div>
+                </div>
+            </a>
+        </li>
+
+        <li class="cmp-content-card">
+            <a class="cmp-content-card__cta ce-module-tracking" href="/insights/blog/generative-ai/claude-code-codeconcise-experiment" data-event-action="Generative AI" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Claude Code saved us 97% of the work on the first try. Then it failed utterly." data-link-click="{&#34;eventCategory&#34;:&#34;Content Assets&#34;,&#34;eventAction&#34;:&#34;Generative AI&#34;,&#34;eventLabel&#34;:&#34;Claude Code saved us 97% of the work on the first try. Then it failed utterly.&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/insights/blog/generative-ai/claude-code-codeconcise-experiment&#34;}" alt="Claude Code saved us 97% of the work on the first try. Then it failed utterly.">
+
+  <div class='cmp-content-card__image '>
+
+
+      <noscript>
+        <img alt='' title='' src="/content/dam/thoughtworks/images/photography/abstract/insights/blog/abs_blogs_062.jpg"/>
+      </noscript>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class='lazyload' alt='' title='' data-src="/content/dam/thoughtworks/images/photography/abstract/insights/blog/abs_blogs_062.jpg" itemprop="thumbnail"/>
+
+
+
+  </div>
+
+                <div class="cmp-content-card__text card-bg-mist">
+                    <div class="cmp-content-card__text-content card-bg-mist">
+                        <div class="cmp-content-card__text__tag"><span>Generative AI</span></div>
+                        <div class="cmp-content-card__text__para">
+                            <div class="cmp-content-card__text__para-text" title="Claude Code saved us 97% of the work on the first try. Then it failed utterly.">Claude Code saved us 97% of the work on the first try. Then it failed utterly.
+                            <span class="pop-out-icon"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="cmp-content-card__text__link">
+                        <span class="cta-name">Learn more</span>
+                        <span class="cta-arrow"></span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>
+
+        </div>
+
+    <div class="view-more-cta " style="background-color:;">
+        <a href="javascript:void(0)" role="button" aria-expanded="false">
+            <div class="view-more__txt" style="color:;">View more</div>
+            <span class="view-more__icon"></span>
+        </a>
+    </div>
+    <div class="view-less-cta " style="background-color:;">
+        <a href="javascript:void(0)" role="button" aria-expanded="true">
+            <span class="view-less__icon"></span>
+            <div class="view-less__txt" style="color:;">View less</div>
+        </a>
+    </div>
+
+
+    </div>
+</div>
+
+
+
+</div>
+
+
+    </div>
+
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div id="container-dc1edbf0ed" class="cmp-container">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="ctabanner aem-GridColumn aem-GridColumn--default--12"><div class="aem-Grid cta-banner lazyload regular" style="background-color: #163c4d">
+
+    <div class="aem-Grid aem-Grid--large--10 cta-banner-text-container aem-responsive-grid" style="background-color: transparent">
+        <h2 class="cta-banner__title aem-GridColumn aem-GridColumn--large--7 " style="color: #ffffff">Check our AI services</h2>
+
+        <div class="cta-banner__cta aem-GridColumn aem-GridColumn--large--3 cta-type-">
+            <a class="cta-banner__cta__button ce-module-tracking cmp__link-btn--default" href="/what-we-do/ai" data-event-action="Inquiry Click" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Explore now" data-link-click="{&#34;eventCategory&#34;:&#34;CTA&#34;,&#34;eventAction&#34;:&#34;Banner: Check our AI services&#34;,&#34;eventLabel&#34;:&#34;Explore now&#34;,&#34;eventDestination&#34;:&#34;https://www.thoughtworks.com/what-we-do/ai&#34;}" role='link' style="color: ">
+                <span class="cta-banner__cta__text">Explore now</span>
+
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+                              </main>
+                              <div class="experiencefragment-footer experiencefragment">
+<div class="cmp-experiencefragment-wrapper aem-Grid padding-styles">
+
+  <div class="cmp-experiencefragment-container" style="color: #000000">
+    <div class="expanding-background-animation" style="background-color: #ffffff"></div>
+
+  <div class="cmp-experiencefragment cmp-experiencefragment--footer ">
+<div class="xf-content-height">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+
+    <div class="footer aem-GridColumn aem-GridColumn--default--12"><footer class="footer__container">
+    <div class="footer-links" aria-label="footer links" role="navigation">
+        <div class="footer__list-wrapper aem-Grid aem-responsive-grid aem-Grid--large--10 aem-Grid--small--12">
+            <section class="footer__list aem-GridColumn aem-GridColumn--large--2 aem-GridColumn--small--12">
+
+                <h2 class="footer__list__heading footer__list--alignment">Company</h2>
+                <ul class="footer__list__content" data-toggle="#toggle">
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/about-us" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="About us">About us</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/what-we-do" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="What we do">What we do</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/about-us/partnerships" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Partnerships">Partnerships</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/clients" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Who we work with">Who we work with</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/about-us/news" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="News">News</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/about-us/diversity-and-inclusion" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Diversity, Equity and Inclusion">Diversity, Equity and Inclusion</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/careers" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Careers">Careers</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/contact-us" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Contact us">Contact us</a>
+                        </li>
+
+                </ul>
+            </section>
+
+            <section class="footer__list aem-GridColumn aem-GridColumn--large--2 aem-GridColumn--small--12">
+
+                <h2 class="footer__list__heading footer__list--alignment">Insights</h2>
+                <ul class="footer__list__content" data-toggle="#toggle">
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/insights/preference-center" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Preference center">Preference center</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/insights/articles" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Articles">Articles</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/insights/blog" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Blogs">Blogs</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/insights/books" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Books">Books</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/insights/podcasts" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Podcasts">Podcasts</a>
+                        </li>
+
+                </ul>
+            </section>
+
+            <section class="footer__list aem-GridColumn aem-GridColumn--large--2 aem-GridColumn--small--12">
+
+                <h2 class="footer__list__heading footer__list--alignment">Site info</h2>
+                <ul class="footer__list__content" data-toggle="#toggle">
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/about-us/privacy-policy" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Privacy policy">Privacy policy</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/about-us/accessibility" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Accessibility statement">Accessibility statement</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/content/dam/thoughtworks/documents/guide/tw_guide_modern_slavery_statement.pdf" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Modern slavery statement" target="_blank">Modern slavery statement</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/content/dam/thoughtworks/documents/guide/tw_guide_code_of_conduct_en_2025.pdf" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Code of conduct" target="_blank">Code of conduct</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="https://integrity.thoughtworks.com" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Integrity helpline">Integrity helpline</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/content/dam/thoughtworks/documents/guide/tw_guide_sustainable_procurement_policy.pdf" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Sustainable procurement policy" target="_blank">Sustainable procurement policy</a>
+                        </li>
+
+                        <li class="footer__list__content-links">
+                            <a class="ce-module-tracking footer__list__content-link" href="/content/dam/thoughtworks/documents/guide/tw_guide_speak_up_policy_en_2024.pdf" data-event-action="Footer Navigation" data-event-category="/insights/blog/generative-ai/how-to-evaluate-an-LLM-system" data-event-label="Speak up policy" target="_blank">Speak up policy</a>
+                        </li>
+
+                </ul>
+            </section>
+        </div>
+    </div>
+    <h2 class="footer__connect-with-us">Connect with us</h2>
+
+  <ul class="social-icons">
+    <li class="social-icons__item">
+      <a class="social-icons__icon" id="linkedin-link" href="https://www.linkedin.com/company/thoughtworks/" target="_blank" data-event-label="linkedin-link" rel="noreferrer" title="Read Thoughtworks company news on LinkedIn" generic-tracking-disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="21.048" height="21.182" viewBox="0 0 19.048 18.182">
+          <g data-name="LinkedIN_Color" transform="translate(51 110)">
+            <path d="M10.667,18.182H6.584c0-.1.054-11.114,0-12.266h4.084V7.652a4.081,4.081,0,0,1,3.68-2.026,4.422,4.422,0,0,1,3.358,1.348,5.963,5.963,0,0,1,1.343,4.174V18.18H14.965V11.618c0-1.265-.359-2.773-2.069-2.773A2.231,2.231,0,0,0,10.8,10.336a2.694,2.694,0,0,0-.135.994v6.851Zm-6.342,0H.242V5.913H4.325V18.18ZM2.283,4.239H2.257A2.125,2.125,0,1,1,2.31,0a2.126,2.126,0,1,1-.027,4.239Z" transform="translate(-51 -110)" fill="#bd4257"/>
+          </g>
+        </svg>
+      </a>
+    </li>
+
+    <li class="social-icons__item">
+      <a class="social-icons__icon" id="facebook-link" href="https://www.facebook.com/Thoughtworks" data-event-label="facebook-link" rel="noreferrer" target="_blank" title="Visit Thoughtworks on Facebook" generic-tracking-disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="9.585" height="22" viewBox="0 0 8.585 18">
+          <path d="M5.708,18V9h2.54l.337-3.1H5.708l0-1.552c0-.809.079-1.242,1.266-1.242H8.567V0H6.027C2.976,0,1.9,1.5,1.9,4.035V5.9H0V9H1.9v9Z" fill="#bd4257"/>
+        </svg>
+      </a>
+    </li>
+
+    <li class="social-icons__item">
+      <a class="social-icons__icon" id="twitter-link" href="https://x.com/thoughtworks/" rel="noreferrer" data-event-label="twitter-link" target="_blank" title="Follow @thoughtworks on twitter" generic-tracking-disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="21.642" height="22.001" viewBox="0 0 18.642 17.001">
+          <path d="M22.89,8.7H25.7l-6.331,7.152L26.642,25.7H20.78l-4.573-5.98L10.931,25.7H8.352l6.683-7.621L8,8.7h5.98l4.1,5.393ZM21.718,24.059h1.641l-10.318-13.6H11.4Z" transform="translate(-8 -8.7)" fill="#bd4257"/>
+        </svg>
+      </a>
+    </li>
+
+    <li class="social-icons__item">
+      <a class="js_open_wechat_modal social-icons__icon" id="wechat-link" href="javascript:" data-target="#wechat-modal" data-toggle="modal" title="Thoughtworks China WeChat subscription account QR code" data-event-label="wechat-link" generic-tracking-disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" width="26" height="22">
+          <style type="text/css">
+            .st0 {
+              fill: #bd4257;
+            }
+          </style>
+          <g data-name="LinkedIN_Color" transform="translate(-1 -3)">
+            <path class="st0" d="M8.7,11.5c-0.7,0-1.3-0.6-1.3-1.3c0-0.7,0.6-1.3,1.3-1.3c0.7,0,1.3,0.6,1.3,1.3C10,10.9,9.4,11.5,8.7,11.5z
+               M15.3,11.5c-0.7,0-1.3-0.6-1.3-1.3c0-0.7,0.6-1.3,1.3-1.3s1.3,0.6,1.3,1.3C16.6,10.9,16.1,11.5,15.3,11.5z M6.8,19.2l0.7-0.4
+              c0.8-0.5,1.8-0.7,2.7-0.5c0.2,0,0.4,0.1,0.5,0.1c0.4,0.1,0.8,0.1,1.2,0.1c4.4,0,7.9-3,7.9-6.6c0-3.6-3.5-6.6-7.9-6.6
+              c-4.4,0-7.9,3-7.9,6.6c0,1.4,0.5,2.7,1.4,3.8c0,0.1,0.1,0.1,0.2,0.2c0.8,0.8,1.2,2,1.1,3.1L6.8,19.2z M6.2,21.9
+              c-0.2,0.1-0.4,0.2-0.6,0.1c-0.6,0-1-0.5-0.9-1.1l0.2-2.3c0-0.6-0.2-1.1-0.6-1.6C4.2,17.1,4.1,17,4,16.9c-1.2-1.4-1.9-3.2-1.9-5.1
+              c0-4.7,4.4-8.6,9.9-8.6c5.5,0,9.9,3.9,9.9,8.6c0,4.7-4.4,8.6-9.9,8.6c-0.5,0-1,0-1.5-0.1c-0.2,0-0.3,0-0.6-0.1
+              c-0.5-0.1-0.9,0-1.4,0.3L6.2,21.9z"/>
+          </g>
+        </svg>
+      </a>
+
+
+    </li>
+
+    <li class="social-icons__item">
+      <a class="social-icons__icon" id="youtube-link" href="https://www.youtube.com/user/thoughtworks" data-event-label="youtube-link" rel="noreferrer" target="_blank" title="Watch Thoughtworks videos on YouTube" generic-tracking-disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24.048" height="22.182" viewBox="0 0 24.048 20.182">
+          <style type="text/css">
+            .st0 {
+              fill: #bd4257;
+            }
+          </style>
+          <g transform="scale(1.2) translate(-2 -4)">
+            <path class="st0" d="M19.6,7c-0.1-0.3-0.3-0.5-0.5-0.6C18.6,6.3,16.5,6,12,6C7.5,6,5.4,6.3,4.9,6.4C4.7,6.5,4.5,6.7,4.4,7
+	C4.3,7.4,4,9.2,4,12c0,2.8,0.3,4.6,0.4,5c0.1,0.3,0.3,0.5,0.5,0.6C5.4,17.7,7.5,18,12,18c4.5,0,6.6-0.3,7.1-0.4
+	c0.2-0.1,0.5-0.3,0.5-0.6c0.1-0.4,0.4-2.2,0.4-5S19.7,7.4,19.6,7z M21.5,6.5C22,8.3,22,12,22,12s0,3.7-0.5,5.5c-0.3,1-1,1.8-1.9,2
+	C17.9,20,12,20,12,20s-5.9,0-7.6-0.5c-0.9-0.3-1.7-1-1.9-2C2,15.7,2,12,2,12s0-3.7,0.5-5.5c0.3-1,1-1.8,1.9-2C6.1,4,12,4,12,4
+	s5.9,0,7.6,0.5C20.6,4.7,21.3,5.5,21.5,6.5z M10,15.5v-7l6,3.5L10,15.5z"/>
+          </g>
+        </svg>
+      </a>
+    </li>
+
+    <li class="social-icons__item">
+      <a class="social-icons__icon" id="instagram-link" href="https://www.instagram.com/thoughtworks/" data-event-label="instagram-link" rel="noreferrer" target="_blank" title="Follow Thoughtworks on Instagram" generic-tracking-disabled>
+        <svg id="instagram_icon" xmlns="http://www.w3.org/2000/svg" width="24.048" height="22.182" viewBox="0 0 24.048 23">
+          <g transform="scale(1.2)">
+            <defs>
+              <clipPath>
+                <rect id="Rectangle_6550" data-name="Rectangle 6550" width="18.109" height="18.182" fill="#bd4257"/>
+              </clipPath>
+            </defs>
+            <g data-name="Group 61708" clip-path="url(#clip-path)">
+              <path data-name="Path 27349" d="M13.8,3.161a1.229,1.229,0,0,0-1.083,1.076,1.079,1.079,0,1,0,2.158,0A1.014,1.014,0,0,0,13.8,3.161M9.055,6.322a2.607,2.607,0,0,1,2.66,2.66,2.624,2.624,0,0,1-2.66,2.732,2.7,2.7,0,1,1,0-5.392m0-1.795a4.491,4.491,0,1,0,0,8.982,4.448,4.448,0,0,0,4.454-4.527A4.387,4.387,0,0,0,9.055,4.527m0-2.732a19.921,19.921,0,0,1,3.6.145,4.578,4.578,0,0,1,1.576.218,2.878,2.878,0,0,1,1.011.647,5.05,5.05,0,0,1,.646,1,4.6,4.6,0,0,1,.283,1.584c.073,1,.073,1.359.073,3.59,0,2.3,0,2.587-.073,3.589a5.464,5.464,0,0,1-.283,1.657,3.147,3.147,0,0,1-.646.93,3.737,3.737,0,0,1-1.011.646,3.229,3.229,0,0,1-1.576.291c-1.011.073-1.366.073-3.6.073s-2.587,0-3.589-.073A3.757,3.757,0,0,1,3.808,15.8a2.082,2.082,0,0,1-.929-.646,2.586,2.586,0,0,1-.647-.93,3.763,3.763,0,0,1-.291-1.657c-.073-1-.073-1.294-.073-3.589,0-2.231,0-2.587.073-3.59a3.25,3.25,0,0,1,.291-1.584,2.166,2.166,0,0,1,.647-1,6.429,6.429,0,0,1,.929-.647A5.379,5.379,0,0,1,5.465,1.94a20.767,20.767,0,0,1,3.589-.145M9.055,0A19.759,19.759,0,0,0,5.393.146,6.994,6.994,0,0,0,3.234.574,5.537,5.537,0,0,0,1.585,1.649,4.168,4.168,0,0,0,.5,3.234,5.507,5.507,0,0,0,.073,5.392C0,6.322,0,6.685,0,9.127,0,11.5.073,11.787.073,12.79A13.369,13.369,0,0,0,.5,14.948a6.084,6.084,0,0,0,1.083,1.576,3.192,3.192,0,0,0,1.649,1.083,4.174,4.174,0,0,0,2.158.5c.857.073,1.221.073,3.662.073s2.66-.073,3.662-.073a9.962,9.962,0,0,0,2.158-.5,6.686,6.686,0,0,0,1.658-1.083,4.155,4.155,0,0,0,1.075-1.576,5.359,5.359,0,0,0,.429-2.158c.073-.93.073-1.294.073-3.662,0-2.442-.073-2.733-.073-3.736a12.524,12.524,0,0,0-.429-2.158,6.456,6.456,0,0,0-1.075-1.584A3.946,3.946,0,0,0,14.875.574,4.173,4.173,0,0,0,12.717.146,19.285,19.285,0,0,0,9.055,0" transform="translate(0 0)" fill="#bd4257" fill-rule="evenodd"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </li>
+  </ul>
+
+
+
+    <div class="footer__copyright">© 2026 Thoughtworks, Inc.</div>
+    <div class="social__modal fade hidden" id="wechat-modal" role="dialog">
+        <div class="social__modal-wrapper">
+          <div class="social__modal__dialog">
+            <div class="social__modal__content">
+              <div class="social__modal__header">
+                <a class="social__modal__close" data-dismiss="modal" data-target="#wechat-modal" href="javascript:void(0);">×</a>
+                <label class="social__modal__title">WeChat</label>
+              </div>
+              <div class="social__modal__body">
+
+
+
+  <noscript>
+    <img src='/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/wechat_qr_code.jpg' alt='QR code to Thoughtworks China WeChat subscription account' title='Thoughtworks China WeChat QR code'/>
+  </noscript>
+  <img data-src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/wechat_qr_code.jpg" alt='QR code to Thoughtworks China WeChat subscription account' title='Thoughtworks China WeChat QR code' class=" lazyload"/>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</footer>
+<div id="alertContainer" role="alert" aria-live="polite" style="position: absolute; left: -9999px;"></div>
+</div>
+
+
+</div>
+</div>
+
+
+</div>
+
+</div></div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+
+
+     </div>
+</div>
+
+
+
+<script src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-dependencies.min.ACSHASH98b303aa154c88d2e4ebb4d69e017a8c.js"></script>
+<script src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-site.min.ACSHASH76ac522e50294c7848430314bc904e1b.js"></script>
+
+
+
+
+
+
+
+<script src="/etc.clientlibs/thoughtworks/clientlibs/clientlib-base.min.ACSHASHf9816d61b342165f0b90f08fc29debf4.js"></script>
+
+
+
+
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P97X8B" title="GTM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <script type="text/javascript" async>
+        window.dataLayer = window.dataLayer || [];
+        function getCookie(name) {
+            return document.cookie.split('; ').reduce((r, v) => {
+                const parts = v.split('=')
+                return parts[0] === name ? decodeURIComponent(parts[1]) : r
+            }, '')
+        }
+        window.dataLayer.push({
+            isChina: getCookie("visiting-country") === "CN"
+        });
+    </script>
+
+
+
+    <script id="munchkin-js" class="optanon-category-C0003" type="text/plain" async>
+        $.ajax({
+            url: document.location.protocol + '//munchkin.marketo.net/munchkin.js',
+            dataType: 'script',
+            cache: true,
+            success: function() {
+            Munchkin.init('199-QDE-291');
+            }
+        });
+    </script>
+
+
+<script id="page-data" type="application/json">
+    {
+        "page": {
+            "pageInfo": {
+                "pageName": "en\u002Dglobal|insights|blog|generative ai|how to evaluate an LLM system",
+                "country": "global",
+                "language": "en"
+            },
+            "category": {
+                "pageTemplateType": "Blog",
+                "serviceLine": "n\/a",
+                "subServiceLine": "n\/a",
+                "sitesection1": "insights",
+                "sitesection2": "blog",
+                "sitesection3": "generative ai"
+            }
+        }
+    }
+</script>
+
+
+<script id="content-page-data" type="application/json">
+    {
+        "contentDetails": {
+            "title": "How to evaluate an LLM system",
+            "publishDate": "28\/03\/2025",
+            "authorName": "Jem Joseph Elias|Karrtik Iyer",
+            "contentFreshness": "314",
+            "primaryTopic": "Generative AI",
+            "secondaryTopic": "AI and ML",
+            "industry": "n\/a",
+            "persona": "n\/a",
+            "journeyStage": "n\/a",
+            "region": "n\/a"
+        }
+    }
+</script>
+
+
+
+    <script>
+        MathJax = {
+            options : {
+                enableMenu: false,
+                a11y: {
+                    speech: false,
+                    braille: false
+                }
+            }
+        };
+    </script>
+    <style>
+        .MathJax {
+            overflow-x: scroll;
+            overflow-y: hidden;
+            height: 100%;
+        }
+        .MathJax:not([display="true"]) {
+            display: inline-flex !important;
+            max-width: 100%;
+        }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </body>
+</html>
